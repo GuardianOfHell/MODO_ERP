@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_auto_parts" model="ir.ui.view">
+        <field name="name">purchase.order.form.auto.parts</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_mock_send_to_supplier_api" type="object" string="Надіслати в API постачальника" class="btn-primary"/>
+                <button name="action_mock_tracking_update" type="object" string="Оновити трекінг"/>
+            </header>
+            <field name="partner_id" position="after">
+                <field name="ua_supplier_tracking_status"/>
+                <field name="ua_supplier_external_order_ref"/>
+            </field>
+            <notebook position="inside">
+                <page string="Трекінг постачальника">
+                    <group>
+                        <field name="ua_supplier_tracking_status"/>
+                        <field name="ua_supplier_external_order_ref"/>
+                        <field name="ua_supplier_tracking_url"/>
+                        <field name="ua_last_tracking_sync_at"/>
+                    </group>
+                    <field name="ua_tracking_event_ids">
+                        <list editable="bottom">
+                            <field name="event_at"/>
+                            <field name="status"/>
+                            <field name="location"/>
+                            <field name="description"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

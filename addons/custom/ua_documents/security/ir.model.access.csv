@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ua_document_admin,UA document administrator,model_ua_document,ua_core_base.group_ua_administrator,1,1,1,1
+access_ua_document_director,UA document director,model_ua_document,ua_core_base.group_ua_director,1,1,1,0
+access_ua_document_accountant,UA document accountant,model_ua_document,ua_core_base.group_ua_accountant,1,1,1,0
+access_ua_document_sales,UA document sales,model_ua_document,ua_core_base.group_ua_sales_manager,1,1,1,0
+access_ua_document_warehouse,UA document warehouse,model_ua_document,ua_core_base.group_ua_warehouse_user,1,1,1,0
+access_ua_document_readonly,UA document read-only,model_ua_document,ua_core_base.group_ua_readonly,1,0,0,0
+access_ua_category_admin,UA category administrator,model_ua_document_category,ua_core_base.group_ua_administrator,1,1,1,1
+access_ua_category_director,UA category director,model_ua_document_category,ua_core_base.group_ua_director,1,0,0,0
+access_ua_category_accountant,UA category accountant,model_ua_document_category,ua_core_base.group_ua_accountant,1,0,0,0
+access_ua_category_sales,UA category sales,model_ua_document_category,ua_core_base.group_ua_sales_manager,1,0,0,0
+access_ua_category_warehouse,UA category warehouse,model_ua_document_category,ua_core_base.group_ua_warehouse_user,1,0,0,0
+access_ua_category_readonly,UA category read-only,model_ua_document_category,ua_core_base.group_ua_readonly,1,0,0,0
+

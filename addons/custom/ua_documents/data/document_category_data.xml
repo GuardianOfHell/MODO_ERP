@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_contract" model="ua.document.category">
+        <field name="name">Договір</field>
+        <field name="code">contract</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_primary" model="ua.document.category">
+        <field name="name">Первинний документ</field>
+        <field name="code">primary</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_internal" model="ua.document.category">
+        <field name="name">Внутрішній документ</field>
+        <field name="code">internal</field>
+        <field name="sequence">30</field>
+    </record>
+</odoo>
+

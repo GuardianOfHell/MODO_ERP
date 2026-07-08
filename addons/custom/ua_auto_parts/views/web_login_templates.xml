@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="web_login_layout_ukrainian" inherit_id="web.login_layout" name="Ukrainian login layout">
+        <xpath expr="//a[@href='/web/database/manager']" position="replace">
+            <a class="border-end pe-2 me-1" href="/web/database/manager">Керування базами даних</a>
+        </xpath>
+        <xpath expr="//a[contains(@href, 'www.odoo.com')]" position="replace">
+            <a href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank">Працює на <span>Odoo</span></a>
+        </xpath>
+    </template>
+
+    <template id="web_login_ukrainian" inherit_id="web.login" name="Ukrainian login form" priority="50">
+        <xpath expr="//label[@for='db']" position="replace">
+            <label for="db" class="col-form-label">База даних</label>
+        </xpath>
+        <xpath expr="//a[@href='/web/database/selector']" position="replace">
+            <a role="button" href="/web/database/selector" class="btn btn-secondary">
+                Обрати <i class="fa fa-database" role="img" aria-label="База даних" title="База даних"></i>
+            </a>
+        </xpath>
+        <xpath expr="//label[@for='login']" position="replace">
+            <label for="login" class="form-label d-flex justify-content-between">Електронна пошта</label>
+        </xpath>
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Електронна пошта</attribute>
+        </xpath>
+        <xpath expr="//label[@for='password']" position="replace">
+            <label for="password" class="form-label d-flex justify-content-between">
+                Пароль
+                <a t-if="reset_password_enabled" class="btn btn-link btn-sm" tabindex="1" t-attf-href="/web/reset_password?{{ keep_query() }}">Скинути пароль</a>
+            </label>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="placeholder">Пароль</attribute>
+        </xpath>
+        <xpath expr="//button[@type='submit' and not(@name)]" position="replace">
+            <button type="submit" class="btn btn-primary">Увійти</button>
+        </xpath>
+        <xpath expr="//button[@name='redirect']" position="replace">
+            <button type="submit" name="redirect" value="/web/become" class="btn btn-link btn-sm">Увійти як суперкористувач</button>
+        </xpath>
+        <xpath expr="//a[contains(@t-attf-href, '/web/signup')]" position="replace">
+            <a t-if="signup_enabled" class="btn btn-link btn-sm" t-attf-href="/web/signup?{{ keep_query() }}">Немає облікового запису?</a>
+        </xpath>
+    </template>
+
+    <template id="auth_signup_fields_ukrainian" inherit_id="auth_signup.fields" name="Ukrainian signup fields">
+        <xpath expr="//label[@for='login']" position="replace">
+            <label for="login">Електронна пошта</label>
+        </xpath>
+        <xpath expr="//label[@for='name']" position="replace">
+            <label for="name">Ваше імʼя</label>
+        </xpath>
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="placeholder">наприклад, Іван Петренко</attribute>
+        </xpath>
+        <xpath expr="//label[@for='password']" position="replace">
+            <label for="password">Пароль</label>
+        </xpath>
+        <xpath expr="//label[@for='confirm_password']" position="replace">
+            <label for="confirm_password">Підтвердження пароля</label>
+        </xpath>
+    </template>
+
+    <template id="auth_signup_signup_ukrainian" inherit_id="auth_signup.signup" name="Ukrainian signup form">
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-primary">Зареєструватися</button>
+        </xpath>
+        <xpath expr="//a[contains(@t-attf-href, '/web/login')]" position="replace">
+            <a t-attf-href="/web/login?{{ keep_query() }}" class="btn btn-link btn-sm" role="button">Уже маєте обліковий запис?</a>
+        </xpath>
+    </template>
+
+    <template id="auth_signup_reset_password_ukrainian" inherit_id="auth_signup.reset_password" name="Ukrainian reset password form">
+        <xpath expr="//div[hasclass('oe_login_form')]//a[@href='/web/login']" position="replace">
+            <a href="/web/login" class="btn btn-link btn-sm float-start" role="button">Назад до входу</a>
+        </xpath>
+        <xpath expr="//label[@for='login']" position="replace">
+            <label for="login" class="col-form-label">Електронна пошта</label>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-primary">Скинути пароль</button>
+        </xpath>
+        <xpath expr="//a[contains(@t-attf-href, '/web/login')]" position="replace">
+            <a t-if="not token" t-attf-href="/web/login?{{ keep_query() }}">Назад до входу</a>
+        </xpath>
+        <xpath expr="//a[@t-if='invalid_token']" position="replace">
+            <a t-if="invalid_token" href="/web/login">Назад до входу</a>
+        </xpath>
+    </template>
+
+    <template id="web_login_successful_ukrainian" inherit_id="web.login_successful" name="Ukrainian login successful">
+        <xpath expr="//div[hasclass('oe_login_form')]/p" position="replace">
+            <p>Ви увійшли в систему.</p>
+        </xpath>
+        <xpath expr="//a[@href='/web/session/logout']" position="replace">
+            <a class="btn btn-primary btn-block" href="/web/session/logout">Вийти</a>
+        </xpath>
+    </template>
+</odoo>

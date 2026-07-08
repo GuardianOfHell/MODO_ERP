@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_auto_parts_vehicle_list" model="ir.ui.view">
+        <field name="name">ua.auto.parts.vehicle.list</field>
+        <field name="model">ua.auto.parts.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Авто / VIN">
+                <field name="vin"/>
+                <field name="customer_id"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="generation"/>
+                <field name="year"/>
+                <field name="engine_code"/>
+                <field name="engine_volume"/>
+                <field name="fuel_type"/>
+                <field name="compatible_product_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_auto_parts_vehicle_form" model="ir.ui.view">
+        <field name="name">ua.auto.parts.vehicle.form</field>
+        <field name="model">ua.auto.parts.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Авто / VIN">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="vin"/>
+                        <h1><field name="vin" placeholder="Наприклад, WVWZZZ1KZAW000001"/></h1>
+                    </div>
+                    <group>
+                        <group string="Автомобіль">
+                            <field name="customer_id"/>
+                            <field name="make"/>
+                            <field name="model"/>
+                            <field name="generation"/>
+                            <field name="year"/>
+                        </group>
+                        <group string="Двигун / комплектація">
+                            <field name="engine_code"/>
+                            <field name="engine_volume"/>
+                            <field name="fuel_type"/>
+                            <field name="transmission"/>
+                            <field name="compatible_product_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Сумісні деталі">
+                            <field name="compatibility_ids" mode="list,form">
+                                <list editable="bottom">
+                                    <field name="product_tmpl_id"/>
+                                    <field name="year_from"/>
+                                    <field name="year_to"/>
+                                    <field name="engine_code"/>
+                                    <field name="vin_pattern"/>
+                                    <field name="source"/>
+                                    <field name="fitment_note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Примітки">
+                            <field name="note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_auto_parts_vehicle_search" model="ir.ui.view">
+        <field name="name">ua.auto.parts.vehicle.search</field>
+        <field name="model">ua.auto.parts.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Пошук за VIN / авто">
+                <field name="vin"/>
+                <field name="customer_id"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="engine_code"/>
+                <group expand="0" string="Групувати">
+                    <filter name="group_make" string="Марка" context="{'group_by': 'make'}"/>
+                    <filter name="group_model" string="Модель" context="{'group_by': 'model'}"/>
+                    <filter name="group_customer" string="Клієнт" context="{'group_by': 'customer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_auto_parts_vehicles" model="ir.actions.act_window">
+        <field name="name">Авто клієнтів / VIN</field>
+        <field name="res_model">ua.auto.parts.vehicle</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_auto_parts_vehicle_search"/>
+    </record>
+
+    <record id="view_auto_parts_compatibility_list" model="ir.ui.view">
+        <field name="name">ua.auto.parts.product.compatibility.list</field>
+        <field name="model">ua.auto.parts.product.compatibility</field>
+        <field name="arch" type="xml">
+            <list string="Сумісність деталей">
+                <field name="product_tmpl_id"/>
+                <field name="vehicle_id"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="generation"/>
+                <field name="year_from"/>
+                <field name="year_to"/>
+                <field name="engine_code"/>
+                <field name="engine_volume"/>
+                <field name="fuel_type"/>
+                <field name="vin_pattern"/>
+                <field name="source"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_auto_parts_compatibility_search" model="ir.ui.view">
+        <field name="name">ua.auto.parts.product.compatibility.search</field>
+        <field name="model">ua.auto.parts.product.compatibility</field>
+        <field name="arch" type="xml">
+            <search string="Пошук сумісності">
+                <field name="product_tmpl_id"/>
+                <field name="vehicle_id"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="engine_code"/>
+                <field name="vin_pattern"/>
+                <group expand="0" string="Групувати">
+                    <filter name="group_product" string="Товар" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_make" string="Марка" context="{'group_by': 'make'}"/>
+                    <filter name="group_source" string="Джерело" context="{'group_by': 'source'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_auto_parts_compatibilities" model="ir.actions.act_window">
+        <field name="name">Сумісність деталей</field>
+        <field name="res_model">ua.auto.parts.product.compatibility</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_auto_parts_compatibility_search"/>
+    </record>
+</odoo>

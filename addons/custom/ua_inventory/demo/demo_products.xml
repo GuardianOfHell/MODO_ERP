@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_demo_paper" model="product.template">
+        <field name="name">Папір офісний А4</field>
+        <field name="default_code">UA-DEMO-001</field>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="list_price">220.00</field>
+        <field name="standard_price">180.00</field>
+    </record>
+    <record id="product_demo_folder" model="product.template">
+        <field name="name">Папка-реєстратор</field>
+        <field name="default_code">UA-DEMO-002</field>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="list_price">145.00</field>
+        <field name="standard_price">105.00</field>
+    </record>
+    <record id="product_demo_coffee" model="product.template">
+        <field name="name">Кава зернова, 1 кг</field>
+        <field name="default_code">UA-DEMO-003</field>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="ua_uktzed_code">0901210000</field>
+        <field name="list_price">690.00</field>
+        <field name="standard_price">520.00</field>
+    </record>
+    <record id="product_demo_box" model="product.template">
+        <field name="name">Коробка картонна</field>
+        <field name="default_code">UA-DEMO-004</field>
+        <field name="type">consu</field>
+        <field name="is_storable">True</field>
+        <field name="list_price">48.00</field>
+        <field name="standard_price">31.00</field>
+    </record>
+</odoo>
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ua_core" model="ir.ui.view">
+        <field name="name">res.partner.form.ua.core</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="ua_partner_type"/>
+                <field name="ua_edrpou"/>
+                <field name="ua_tax_id"/>
+                <field name="ua_vat_status"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_search_ua_core" model="ir.ui.view">
+        <field name="name">res.partner.search.ua.core</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="ua_edrpou"/>
+                <field name="ua_tax_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>
+

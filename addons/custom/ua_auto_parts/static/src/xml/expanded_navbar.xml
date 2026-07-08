@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ua_auto_parts.NavBar.SidebarTreeItem">
+        <li
+            t-att-data-menu-xmlid="item.xmlid"
+            t-att-class="{
+                'ua_nav_tree_item': true,
+                'ua_nav_tree_app': level === 0,
+                'ua_nav_tree_group': item.childrenTree.length,
+            }">
+            <div
+                class="ua_nav_tree_link d-flex align-items-center gap-2"
+                t-att-style="`padding-left: ${10 + (level || 0) * 14}px;`"
+                t-att-title="item.name"
+                t-on-click="() => item.actionID ? (this.onNavBarDropdownItemSelection(item), this._closeAppMenuSidebar()) : undefined">
+                <span
+                    t-if="item.childrenTree.length"
+                    class="ua_nav_tree_marker fa fa-angle-down text-muted"/>
+                <span
+                    t-else=""
+                    class="ua_nav_tree_marker fa fa-circle text-muted"/>
+                <span
+                    class="ua_nav_tree_label text-truncate"
+                    t-att-class="{'fw-bolder': level === 0, 'fw-semibold': level === 1}">
+                    <t t-esc="item.name"/>
+                </span>
+            </div>
+            <ul t-if="item.childrenTree.length" class="list-unstyled mb-1">
+                <t t-foreach="item.childrenTree" t-as="child" t-key="child.id">
+                    <t t-call="ua_auto_parts.NavBar.SidebarTreeItem">
+                        <t t-set="item" t-value="child"/>
+                        <t t-set="level" t-value="(level || 0) + 1"/>
+                    </t>
+                </t>
+            </ul>
+        </li>
+    </t>
+
+    <t
+        t-name="ua_auto_parts.NavBar.AppsMenu.Sidebar.Expanded"
+        t-inherit="web.NavBar.AppsMenu.Sidebar"
+        t-inherit-mode="extension">
+        <xpath expr="//small/a/span[contains(@class, 'px-2')]" position="replace">
+            <span class="px-2">Усі розділи</span>
+        </xpath>
+        <xpath expr="//nav[contains(@class, 'o_burger_menu_content')]" position="replace">
+            <nav class="o_burger_menu_content flex-grow-1 flex-shrink-1 overflow-auto o_burger_menu_app ua_expanded_nav_tree">
+                <div class="ua_nav_tree_title px-3 pt-3 pb-2 text-muted text-uppercase small">
+                    Повне меню
+                </div>
+                <ul class="list-unstyled py-1 ps-0 mb-0">
+                    <t t-foreach="apps" t-as="app" t-key="app.id">
+                        <t t-call="ua_auto_parts.NavBar.SidebarTreeItem">
+                            <t t-set="item" t-value="menuService.getMenuAsTree(app.id)"/>
+                            <t t-set="level" t-value="0"/>
+                        </t>
+                    </t>
+                </ul>
+            </nav>
+        </xpath>
+    </t>
+
+    <t
+        t-name="ua_auto_parts.NavBar.AppsMenu.Dropdown.Expanded"
+        t-inherit="web.NavBar.AppsMenu"
+        t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='content']" position="replace">
+            <t t-set-slot="content">
+                <div class="ua_expanded_nav_tree ua_expanded_nav_tree_dropdown py-1">
+                    <div class="ua_nav_tree_title px-3 pt-2 pb-1 text-muted text-uppercase small">
+                        Повне меню
+                    </div>
+                    <ul class="list-unstyled py-1 ps-0 mb-0">
+                        <t t-foreach="apps" t-as="app" t-key="app.id">
+                            <t t-call="ua_auto_parts.NavBar.SidebarTreeItem">
+                                <t t-set="item" t-value="menuService.getMenuAsTree(app.id)"/>
+                                <t t-set="level" t-value="0"/>
+                            </t>
+                        </t>
+                    </ul>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

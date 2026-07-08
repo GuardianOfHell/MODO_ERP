@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_demo_dobro" model="res.partner">
+        <field name="name">ТОВ «Добро Трейд»</field>
+        <field name="company_type">company</field>
+        <field name="ua_partner_type">company</field>
+        <field name="ua_edrpou">41234567</field>
+        <field name="ua_tax_id">412345678901</field>
+        <field name="ua_vat_status">registered</field>
+        <field name="country_id" ref="base.ua"/>
+        <field name="city">Київ</field>
+        <field name="email">office@dobro.example</field>
+    </record>
+    <record id="partner_demo_koval" model="res.partner">
+        <field name="name">ФОП Коваль Олена Іванівна</field>
+        <field name="company_type">company</field>
+        <field name="ua_partner_type">entrepreneur</field>
+        <field name="ua_edrpou">3012345678</field>
+        <field name="ua_tax_id">3012345678</field>
+        <field name="ua_vat_status">single_tax</field>
+        <field name="country_id" ref="base.ua"/>
+        <field name="city">Львів</field>
+        <field name="email">koval@example.com</field>
+    </record>
+    <record id="partner_demo_hromada" model="res.partner">
+        <field name="name">КП «Міський сервіс»</field>
+        <field name="company_type">company</field>
+        <field name="ua_partner_type">government</field>
+        <field name="ua_edrpou">42345678</field>
+        <field name="ua_vat_status">not_registered</field>
+        <field name="country_id" ref="base.ua"/>
+        <field name="city">Дніпро</field>
+    </record>
+</odoo>
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_auto_parts_sales_report_list" model="ir.ui.view">
+        <field name="name">ua.auto.parts.sales.report.list</field>
+        <field name="model">ua.auto.parts.sales.report</field>
+        <field name="arch" type="xml">
+            <list string="Продажі автозапчастин" create="0" edit="0" delete="0">
+                <field name="date_order"/>
+                <field name="salesperson_id"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_uom_qty"/>
+                <field name="price_subtotal" sum="Разом продажі"/>
+                <field name="estimated_cost" sum="Разом собівартість"/>
+                <field name="estimated_margin" sum="Разом маржа"/>
+                <field name="commission_amount" sum="Разом комісія"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_auto_parts_sales_report_search" model="ir.ui.view">
+        <field name="name">ua.auto.parts.sales.report.search</field>
+        <field name="model">ua.auto.parts.sales.report</field>
+        <field name="arch" type="xml">
+            <search string="Звіт по продажах">
+                <field name="salesperson_id"/>
+                <field name="partner_id"/>
+                <field name="product_tmpl_id"/>
+                <filter name="confirmed" string="Підтверджені" domain="[('state', '=', 'sale')]"/>
+                <group expand="0" string="Групувати">
+                    <filter name="group_salesperson" string="Продавець" context="{'group_by': 'salesperson_id'}"/>
+                    <filter name="group_product" string="Товар" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_date" string="Дата" context="{'group_by': 'date_order:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_auto_parts_sales_report" model="ir.actions.act_window">
+        <field name="name">Звіт по продажах і продавцях</field>
+        <field name="res_model">ua.auto.parts.sales.report</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_auto_parts_sales_report_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_auto_parts_root"
+        name="Автозапчастини"
+        parent="ua_core_base.menu_ua_erp_root"
+        sequence="5"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_director,ua_core_base.group_ua_sales_manager,ua_core_base.group_ua_warehouse_user"
+    />
+    <menuitem id="menu_auto_parts_catalog" name="Каталог" parent="menu_auto_parts_root" sequence="10"/>
+    <menuitem id="menu_auto_parts_suppliers" name="Постачальники" parent="menu_auto_parts_root" sequence="20"/>
+    <menuitem id="menu_auto_parts_operations" name="Операції" parent="menu_auto_parts_root" sequence="30"/>
+    <menuitem id="menu_auto_parts_reports" name="Звіти" parent="menu_auto_parts_root" sequence="40"/>
+    <menuitem id="menu_auto_parts_cash" name="Каси і гроші" parent="menu_auto_parts_root" sequence="35"/>
+
+    <menuitem
+        id="menu_auto_parts_products"
+        name="Товари"
+        parent="menu_auto_parts_catalog"
+        action="product.product_template_action_all"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_auto_parts_supplier_offers"
+        name="Ціни та наявність"
+        parent="menu_auto_parts_catalog"
+        action="action_supplier_offer"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_auto_parts_vehicles"
+        name="Авто / VIN"
+        parent="menu_auto_parts_catalog"
+        action="action_auto_parts_vehicles"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_auto_parts_compatibilities"
+        name="Сумісність деталей"
+        parent="menu_auto_parts_catalog"
+        action="action_auto_parts_compatibilities"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_auto_parts_supplier_partners"
+        name="13 постачальників"
+        parent="menu_auto_parts_suppliers"
+        action="action_auto_parts_suppliers"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_auto_parts_purchases"
+        name="Замовлення постачальникам"
+        parent="menu_auto_parts_operations"
+        action="purchase.purchase_form_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_auto_parts_sales"
+        name="Продажі клієнтам"
+        parent="menu_auto_parts_operations"
+        action="sale.action_orders"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_auto_parts_receipts"
+        name="Приймання товару"
+        parent="menu_auto_parts_operations"
+        action="stock.action_picking_tree_incoming"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_auto_parts_locations"
+        name="Місця зберігання"
+        parent="menu_auto_parts_operations"
+        action="stock.action_location_form"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_auto_parts_cash_balance_summary"
+        name="Загальна статистика"
+        parent="menu_auto_parts_cash"
+        action="action_auto_parts_cash_balance_summary"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_auto_parts_cash_accounts"
+        name="Каси і рахунки"
+        parent="menu_auto_parts_cash"
+        action="action_auto_parts_cash_accounts"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_auto_parts_cash_transactions"
+        name="Рух коштів"
+        parent="menu_auto_parts_cash"
+        action="action_auto_parts_cash_transactions"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_auto_parts_cash_report"
+        name="Звіт руху коштів"
+        parent="menu_auto_parts_cash"
+        action="action_auto_parts_cash_report"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_auto_parts_sales_report"
+        name="Продажі / ЗП продавців"
+        parent="menu_auto_parts_reports"
+        action="action_auto_parts_sales_report"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_auto_parts_salesperson_summary"
+        name="Статистика продавців / ЗП"
+        parent="menu_auto_parts_reports"
+        action="action_auto_parts_salesperson_summary"
+        sequence="15"
+    />
+    <menuitem
+        id="menu_auto_parts_stock_report"
+        name="Залишки на складі"
+        parent="menu_auto_parts_reports"
+        action="ua_inventory.action_ua_stock_inventory_report"
+        sequence="20"
+    />
+</odoo>

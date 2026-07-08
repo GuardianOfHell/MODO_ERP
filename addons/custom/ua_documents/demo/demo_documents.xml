@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="document_demo_draft" model="ua.document">
+        <field name="name">Проєкт договору поставки</field>
+        <field name="number">ДЕМО/ДОК/001</field>
+        <field name="category_id" ref="category_contract"/>
+        <field name="partner_id" ref="ua_core_base.partner_demo_dobro"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="state">draft</field>
+        <field name="description">Чернетка для демонстрації базового процесу.</field>
+    </record>
+    <record id="document_demo_review" model="ua.document">
+        <field name="name">Акт приймання послуг</field>
+        <field name="number">ДЕМО/ДОК/002</field>
+        <field name="category_id" ref="category_primary"/>
+        <field name="partner_id" ref="ua_core_base.partner_demo_koval"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="state">review</field>
+        <field name="description">Документ очікує погодження директора.</field>
+    </record>
+    <record id="document_demo_approved" model="ua.document">
+        <field name="name">Внутрішнє розпорядження</field>
+        <field name="number">ДЕМО/ДОК/003</field>
+        <field name="category_id" ref="category_internal"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="state">approved</field>
+        <field name="description">Приклад погодженого документа.</field>
+    </record>
+</odoo>
+

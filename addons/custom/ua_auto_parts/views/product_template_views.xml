@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_auto_parts" model="ir.ui.view">
+        <field name="name">product.template.form.auto.parts</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <field name="ua_uktzed_code" position="after">
+                <field name="ua_part_number"/>
+                <field name="ua_part_brand"/>
+            </field>
+            <field name="default_code" position="attributes">
+                <attribute name="string">Артикул / внутрішній код</attribute>
+            </field>
+            <notebook position="inside">
+                <page string="Автозапчастина">
+                    <group>
+                        <group string="Сумісність">
+                            <field name="ua_vehicle_model"/>
+                            <field name="ua_vehicle_year_from"/>
+                            <field name="ua_vehicle_year_to"/>
+                        </group>
+                        <group string="Найкраща пропозиція">
+                            <field name="ua_default_markup_percent"/>
+                            <field name="ua_best_supplier_offer_id"/>
+                            <field name="ua_best_supplier_price"/>
+                            <field name="ua_best_store_price"/>
+                            <field name="ua_best_available_qty"/>
+                        </group>
+                    </group>
+                    <field name="ua_supplier_offer_ids" readonly="1">
+                        <list>
+                            <field name="supplier_id"/>
+                            <field name="supplier_sku"/>
+                            <field name="available_qty"/>
+                            <field name="supplier_price"/>
+                            <field name="markup_percent"/>
+                            <field name="store_price"/>
+                            <field name="external_warehouse"/>
+                            <field name="delivery_days"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="VIN / Сумісність">
+                    <group>
+                        <group string="Підбір за авто">
+                            <field name="ua_part_number"/>
+                            <field name="ua_part_brand"/>
+                            <field name="ua_vehicle_model"/>
+                            <field name="ua_compatibility_count"/>
+                        </group>
+                        <group string="Як використовувати">
+                            <p>
+                                Тут видно, до яких авто підходить деталь: марка, модель,
+                                роки випуску, двигун і VIN-маска з каталогу або API постачальника.
+                            </p>
+                        </group>
+                    </group>
+                    <field name="ua_compatibility_ids" mode="list,form">
+                        <list editable="bottom">
+                            <field name="vehicle_id"/>
+                            <field name="make"/>
+                            <field name="model"/>
+                            <field name="generation"/>
+                            <field name="year_from"/>
+                            <field name="year_to"/>
+                            <field name="engine_code"/>
+                            <field name="engine_volume"/>
+                            <field name="fuel_type"/>
+                            <field name="vin_pattern"/>
+                            <field name="source"/>
+                            <field name="fitment_note"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

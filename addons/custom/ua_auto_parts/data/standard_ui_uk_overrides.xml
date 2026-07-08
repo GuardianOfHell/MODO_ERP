@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- App/sidebar menu names visible in the MVP. These are standard Odoo
+         menus whose bundled Ukrainian translation is incomplete in this image. -->
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="name">Обговорення</field>
+    </record>
+    <record id="mail.menu_configuration" model="ir.ui.menu">
+        <field name="name">Налаштування</field>
+    </record>
+    <record id="mail.menu_notification_settings" model="ir.ui.menu">
+        <field name="name">Сповіщення</field>
+    </record>
+    <record id="mail.menu_call_settings" model="ir.ui.menu">
+        <field name="name">Голос і відео</field>
+    </record>
+    <record id="mail.menu_canned_responses" model="ir.ui.menu">
+        <field name="name">Шаблони відповідей</field>
+    </record>
+
+    <record id="contacts.menu_contacts" model="ir.ui.menu">
+        <field name="name">Контакти</field>
+    </record>
+    <record id="contacts.res_partner_menu_contacts" model="ir.ui.menu">
+        <field name="name">Контакти</field>
+    </record>
+    <record id="contacts.res_partner_menu_config" model="ir.ui.menu">
+        <field name="name">Налаштування</field>
+    </record>
+    <record id="contacts.menu_config_bank_accounts" model="ir.ui.menu">
+        <field name="name">Банківські рахунки</field>
+    </record>
+    <record id="contacts.menu_action_res_partner_bank_form" model="ir.ui.menu">
+        <field name="name">Банківські рахунки</field>
+    </record>
+    <record id="contacts.menu_action_res_bank_form" model="ir.ui.menu">
+        <field name="name">Банки</field>
+    </record>
+    <record id="contacts.menu_partner_category_form" model="ir.ui.menu">
+        <field name="name">Теги контактів</field>
+    </record>
+    <record id="contacts.menu_partner_title_contact" model="ir.ui.menu">
+        <field name="name">Звертання до контактів</field>
+    </record>
+    <record id="contacts.res_partner_industry_menu" model="ir.ui.menu">
+        <field name="name">Галузі</field>
+    </record>
+    <record id="contacts.menu_localisation" model="ir.ui.menu">
+        <field name="name">Локалізація</field>
+    </record>
+    <record id="contacts.menu_country_partner" model="ir.ui.menu">
+        <field name="name">Країни</field>
+    </record>
+    <record id="contacts.menu_country_group" model="ir.ui.menu">
+        <field name="name">Групи країн</field>
+    </record>
+    <record id="contacts.menu_country_state_partner" model="ir.ui.menu">
+        <field name="name">Області / штати</field>
+    </record>
+
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="name">Додатки</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_apps" model="ir.ui.menu">
+        <field name="name">Додатки</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_module_tree" model="ir.ui.menu">
+        <field name="name">Основні додатки</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_theme_store" model="ir.ui.menu">
+        <field name="name">Магазин тем</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_third_party" model="ir.ui.menu">
+        <field name="name">Сторонні додатки</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <record id="base.menu_administration" model="ir.ui.menu">
+        <field name="name">Налаштування</field>
+    </record>
+    <record id="base_setup.menu_config" model="ir.ui.menu">
+        <field name="name">Загальні налаштування</field>
+    </record>
+</odoo>

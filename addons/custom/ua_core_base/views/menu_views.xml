@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_ua_erp_root"
+        name="Українська ERP"
+        sequence="25"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_director,ua_core_base.group_ua_accountant,ua_core_base.group_ua_sales_manager,ua_core_base.group_ua_warehouse_user,ua_core_base.group_ua_readonly"
+    />
+    <menuitem
+        id="menu_ua_erp_configuration"
+        name="Налаштування"
+        parent="menu_ua_erp_root"
+        sequence="90"
+        groups="ua_core_base.group_ua_administrator"
+    />
+</odoo>
+

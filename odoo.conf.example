@@ -1,0 +1,12 @@
+[options]
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons/custom,/mnt/extra-addons/oca/l10n-ukraine
+data_dir = /var/lib/odoo
+list_db = True
+proxy_mode = False
+without_demo = False
+max_cron_threads = 1
+
+# Secrets are supplied through Docker environment/command arguments.
+# In production, create a protected runtime configuration and set:
+# admin_passwd, db_host, db_port, db_user and db_password.
+

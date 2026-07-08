@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_ua_stock_balance" model="ir.actions.report">
+        <field name="name">Залишки на складах</field>
+        <field name="model">ua.stock.inventory.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ua_inventory.report_stock_balance_document</field>
+        <field name="report_file">ua_inventory.report_stock_balance_document</field>
+        <field name="binding_model_id" ref="model_ua_stock_inventory_report"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Залишки на складах'</field>
+    </record>
+
+    <template id="report_stock_balance_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Залишки на складах</h2>
+                    <p>
+                        <strong>Компанія:</strong>
+                        <span t-esc="user.company_id.display_name"/>
+                    </p>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Місце зберігання</th>
+                                <th class="text-end">В наявності</th>
+                                <th class="text-end">Зарезервовано</th>
+                                <th class="text-end">Доступно</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="line">
+                                <td><span t-field="line.product_id"/></td>
+                                <td><span t-field="line.location_id"/></td>
+                                <td class="text-end"><span t-field="line.quantity"/></td>
+                                <td class="text-end">
+                                    <span t-field="line.reserved_quantity"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.available_quantity"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted">
+                        Звіт відображає оперативні складські кількості та не є
+                        бухгалтерським або податковим регістром.
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
+

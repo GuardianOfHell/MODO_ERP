@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_supplier_offer_list" model="ir.ui.view">
+        <field name="name">ua.auto.parts.supplier.offer.list</field>
+        <field name="model">ua.auto.parts.supplier.offer</field>
+        <field name="arch" type="xml">
+            <list string="Пропозиції постачальників" decoration-danger="availability_state == 'out'" decoration-warning="availability_state == 'limited'">
+                <field name="product_tmpl_id"/>
+                <field name="supplier_id"/>
+                <field name="supplier_sku"/>
+                <field name="available_qty"/>
+                <field name="supplier_price"/>
+                <field name="markup_percent"/>
+                <field name="store_price"/>
+                <field name="external_warehouse"/>
+                <field name="delivery_days"/>
+                <field name="availability_state"/>
+                <field name="last_sync_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_supplier_offer_form" model="ir.ui.view">
+        <field name="name">ua.auto.parts.supplier.offer.form</field>
+        <field name="model">ua.auto.parts.supplier.offer</field>
+        <field name="arch" type="xml">
+            <form string="Пропозиція постачальника">
+                <header>
+                    <button name="action_mock_api_sync" type="object" string="Позначити як оновлено з API" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id"/>
+                            <field name="supplier_id"/>
+                            <field name="supplier_sku"/>
+                            <field name="external_product_id"/>
+                        </group>
+                        <group>
+                            <field name="available_qty"/>
+                            <field name="availability_state"/>
+                            <field name="external_warehouse"/>
+                            <field name="delivery_days"/>
+                        </group>
+                    </group>
+                    <group string="Ціноутворення">
+                        <field name="currency_id"/>
+                        <field name="supplier_price"/>
+                        <field name="markup_percent"/>
+                        <field name="store_price"/>
+                    </group>
+                    <group string="Інтеграція">
+                        <field name="last_sync_at"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_supplier_offer_search" model="ir.ui.view">
+        <field name="name">ua.auto.parts.supplier.offer.search</field>
+        <field name="model">ua.auto.parts.supplier.offer</field>
+        <field name="arch" type="xml">
+            <search string="Пошук пропозицій">
+                <field name="product_tmpl_id"/>
+                <field name="supplier_id"/>
+                <field name="supplier_sku"/>
+                <filter name="available" string="Є в наявності" domain="[('available_qty', '&gt;', 0)]"/>
+                <filter name="out" string="Немає" domain="[('available_qty', '&lt;=', 0)]"/>
+                <group expand="0" string="Групувати">
+                    <filter name="group_supplier" string="Постачальник" context="{'group_by': 'supplier_id'}"/>
+                    <filter name="group_product" string="Товар" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_supplier_offer" model="ir.actions.act_window">
+        <field name="name">Ціни та наявність постачальників</field>
+        <field name="res_model">ua.auto.parts.supplier.offer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_supplier_offer_search"/>
+    </record>
+</odoo>

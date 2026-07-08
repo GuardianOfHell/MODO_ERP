@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_ua_inventory_root"
+        name="Склад"
+        parent="ua_core_base.menu_ua_erp_root"
+        sequence="20"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_director,ua_core_base.group_ua_accountant,ua_core_base.group_ua_warehouse_user,ua_core_base.group_ua_readonly"
+    />
+    <menuitem
+        id="menu_ua_stock_operations"
+        name="Складські операції"
+        parent="menu_ua_inventory_root"
+        action="stock.action_picking_tree_all"
+        sequence="10"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_warehouse_user"
+    />
+    <menuitem
+        id="menu_ua_stock_balance"
+        name="Залишки на складах"
+        parent="menu_ua_inventory_root"
+        action="action_ua_stock_inventory_report"
+        sequence="20"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_director,ua_core_base.group_ua_accountant,ua_core_base.group_ua_warehouse_user,ua_core_base.group_ua_readonly"
+    />
+</odoo>
+

@@ -1,0 +1,25 @@
+{
+    "name": "UA ERP Inventory",
+    "summary": "Ukrainian warehouse extensions and stock balance reporting",
+    "version": "18.0.1.0.0",
+    "category": "Ukrainian ERP/Inventory",
+    "author": "MODO ERP Contributors",
+    "website": "https://example.invalid/modo-erp",
+    "license": "LGPL-3",
+    "depends": ["ua_core_base", "stock", "product"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/inventory_sequence_data.xml",
+        "views/product_template_views.xml",
+        "views/stock_picking_views.xml",
+        "views/stock_report_views.xml",
+        "reports/stock_balance_report.xml",
+        "views/menu_views.xml",
+    ],
+    "demo": ["demo/demo_products.xml"],
+    "installable": True,
+    "application": True,
+    "auto_install": False,
+}
+

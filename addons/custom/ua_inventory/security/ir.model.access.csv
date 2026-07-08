@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ua_stock_report_admin,UA stock report administrator,model_ua_stock_inventory_report,ua_core_base.group_ua_administrator,1,0,0,0
+access_ua_stock_report_director,UA stock report director,model_ua_stock_inventory_report,ua_core_base.group_ua_director,1,0,0,0
+access_ua_stock_report_accountant,UA stock report accountant,model_ua_stock_inventory_report,ua_core_base.group_ua_accountant,1,0,0,0
+access_ua_stock_report_warehouse,UA stock report warehouse,model_ua_stock_inventory_report,ua_core_base.group_ua_warehouse_user,1,0,0,0
+access_ua_stock_report_readonly,UA stock report read-only,model_ua_stock_inventory_report,ua_core_base.group_ua_readonly,1,0,0,0
+

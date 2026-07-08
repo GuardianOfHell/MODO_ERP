@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_partner_ua_readonly,Partner read-only,base.model_res_partner,ua_core_base.group_ua_readonly,1,0,0,0
+access_partner_ua_director,Partner director,base.model_res_partner,ua_core_base.group_ua_director,1,1,1,0
+access_partner_ua_accountant,Partner accountant,base.model_res_partner,ua_core_base.group_ua_accountant,1,1,1,0
+access_partner_ua_sales,Partner sales,base.model_res_partner,ua_core_base.group_ua_sales_manager,1,1,1,0
+access_company_ua_readonly,Company read-only,base.model_res_company,ua_core_base.group_ua_readonly,1,0,0,0
+access_company_ua_director,Company director,base.model_res_company,ua_core_base.group_ua_director,1,0,0,0
+access_company_ua_accountant,Company accountant,base.model_res_company,ua_core_base.group_ua_accountant,1,0,0,0
+

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ua_document_list" model="ir.ui.view">
+        <field name="name">ua.document.list</field>
+        <field name="model">ua.document</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'review'"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'"
+                  default_order="date desc">
+                <field name="number"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="partner_id"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="date"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ua_document_form" model="ir.ui.view">
+        <field name="name">ua.document.form</field>
+        <field name="model">ua.document</field>
+        <field name="arch" type="xml">
+            <form string="Документ">
+                <header>
+                    <button name="action_submit" type="object" string="На погодження"
+                            class="btn-primary"
+                            invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_approve" type="object" string="Погодити"
+                            class="btn-primary"
+                            groups="ua_core_base.group_ua_director"
+                            invisible="state != 'review'"/>
+                    <button name="action_reject" type="object" string="Відхилити"
+                            groups="ua_core_base.group_ua_director"
+                            invisible="state != 'review'"/>
+                    <button name="action_archive" type="object" string="Архівувати"
+                            groups="ua_core_base.group_ua_director"
+                            invisible="state not in ('approved', 'rejected')"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Повернути у чернетку"
+                            invisible="state not in ('review', 'rejected', 'archived')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,review,approved,rejected,archived"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Назва документа"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="number"/>
+                            <field name="category_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Опис">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ua_document_search" model="ir.ui.view">
+        <field name="name">ua.document.search</field>
+        <field name="model">ua.document</field>
+        <field name="arch" type="xml">
+            <search string="Документи">
+                <field name="number"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="responsible_id"/>
+                <field name="category_id"/>
+                <filter name="my_documents" string="Мої документи"
+                        domain="[('responsible_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Чернетки" domain="[('state', '=', 'draft')]"/>
+                <filter name="review" string="На погодженні" domain="[('state', '=', 'review')]"/>
+                <filter name="approved" string="Погоджені" domain="[('state', '=', 'approved')]"/>
+                <filter name="archived" string="Архівні"
+                        domain="[('active', '=', False)]"/>
+                <group expand="0" string="Групувати">
+                    <filter name="group_category" string="Категорія"
+                            context="{'group_by': 'category_id'}"/>
+                    <filter name="group_state" string="Статус"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_responsible" string="Відповідальний"
+                            context="{'group_by': 'responsible_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ua_documents" model="ir.actions.act_window">
+        <field name="name">Документи</field>
+        <field name="res_model">ua.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ua_document_search"/>
+        <field name="context">{'search_default_my_documents': 1}</field>
+    </record>
+</odoo>
+

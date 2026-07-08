@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_common_form_uk_overrides" model="ir.ui.view">
+        <field name="name">product.template.common.form.uk.overrides</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="string">Товар</attribute>
+                <attribute name="name">Шаблон товару</attribute>
+            </form>
+            <button name="action_open_label_layout" position="attributes">
+                <attribute name="string">Друк етикеток</attribute>
+            </button>
+            <button name="open_pricelist_rules" position="replace">
+                <button class="oe_stat_button"
+                        name="open_pricelist_rules"
+                        icon="fa-list-ul"
+                        groups="product.group_product_pricelist"
+                        type="object">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value o_row">
+                            <field name="pricelist_item_count"/>
+                            <span class="o_stat_text" invisible="pricelist_item_count == 1">Правил</span>
+                            <span class="o_stat_text" invisible="pricelist_item_count != 1">Правило</span>
+                        </span>
+                        <span class="o_stat_text" invisible="pricelist_item_count == 1">Прайс-листи</span>
+                        <span class="o_stat_text" invisible="pricelist_item_count != 1">Прайс-лист</span>
+                    </div>
+                </button>
+            </button>
+            <button name="action_open_documents" position="replace">
+                <button class="oe_stat_button"
+                        name="action_open_documents"
+                        type="object"
+                        icon="fa-file-text-o">
+                    <field string="Документи" name="product_document_count" widget="statinfo"/>
+                </button>
+            </button>
+            <widget name="web_ribbon" position="attributes">
+                <attribute name="title">Архів</attribute>
+            </widget>
+            <label for="name" position="attributes">
+                <attribute name="string">Товар</attribute>
+            </label>
+            <field name="name" position="attributes">
+                <attribute name="placeholder">наприклад, акумулятор Varta 60Ah</attribute>
+            </field>
+            <page name="general_information" position="attributes">
+                <attribute name="string">Загальна інформація</attribute>
+            </page>
+            <page name="sales" position="attributes">
+                <attribute name="string">Продажі</attribute>
+            </page>
+            <page name="purchase" position="attributes">
+                <attribute name="string">Закупівля</attribute>
+            </page>
+            <page name="inventory" position="attributes">
+                <attribute name="string">Склад</attribute>
+            </page>
+            <field name="categ_id" position="attributes">
+                <attribute name="string">Категорія</attribute>
+            </field>
+            <span name="uom_span" position="replace">
+                <span name="uom_span"
+                      groups="uom.group_uom"
+                      invisible="type == 'combo'">
+                    за
+                    <field name="uom_id"
+                           class="oe_inline"
+                           style="max-width:136px"
+                           options="{'no_create': True}"/>
+                </span>
+            </span>
+            <group name="internal_notes" position="attributes">
+                <attribute name="string">Внутрішні примітки</attribute>
+            </group>
+            <field name="description" position="attributes">
+                <attribute name="placeholder">Ця примітка використовується тільки всередині компанії.</attribute>
+            </field>
+            <group name="upsell" position="attributes">
+                <attribute name="string">Допродажі та перехресні продажі</attribute>
+            </group>
+            <group name="extra_info" position="attributes">
+                <attribute name="string">Додаткова інформація</attribute>
+            </group>
+            <group name="description" position="attributes">
+                <attribute name="string">Опис для пропозиції</attribute>
+            </group>
+            <field name="description_sale" position="attributes">
+                <attribute name="placeholder">Цей текст додається до продажів і рахунків.</attribute>
+            </field>
+            <group name="bill" position="attributes">
+                <attribute name="string">Рахунки постачальників</attribute>
+            </group>
+            <group name="group_lots_and_weight" position="attributes">
+                <attribute name="string">Логістика</attribute>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_product_template_only_form_uk_overrides" model="ir.ui.view">
+        <field name="name">product.template.only.form.uk.overrides</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="name">Шаблон товару</attribute>
+                <attribute name="string">Товар</attribute>
+            </form>
+        </field>
+    </record>
+</odoo>

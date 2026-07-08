@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.partner_root" model="res.partner">
+        <field name="name">Система MODO ERP</field>
+        <field name="email">system@modo-erp.local</field>
+        <field name="lang">uk_UA</field>
+    </record>
+
+    <record id="base.user_root" model="res.users">
+        <field name="name">Система MODO ERP</field>
+        <field name="email">system@modo-erp.local</field>
+        <field name="lang">uk_UA</field>
+    </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="name">MODO ERP</field>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+# Translation of UA ERP Documents.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: uk_UA\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ua_documents
+msgid "Title"
+msgstr "Назва"
+
+#. module: ua_documents
+msgid "Category"
+msgstr "Категорія"
+
+#. module: ua_documents
+msgid "Responsible"
+msgstr "Відповідальний"
+
+#. module: ua_documents
+msgid "In review"
+msgstr "На погодженні"
+
+#. module: ua_documents
+msgid "Approved"
+msgstr "Погоджено"
+
+#. module: ua_documents
+msgid "Rejected"
+msgstr "Відхилено"
+
+#. module: ua_documents
+msgid "Archived"
+msgstr "Архівовано"
+

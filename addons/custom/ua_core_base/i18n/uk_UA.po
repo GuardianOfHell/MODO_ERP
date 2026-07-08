@@ -1,0 +1,27 @@
+# Translation of UA ERP Core Base.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: uk_UA\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ua_core_base
+msgid "Ukrainian Tax ID"
+msgstr "Податковий номер / ІПН"
+
+#. module: ua_core_base
+msgid "Taxpayer Status"
+msgstr "Статус платника податків"
+
+#. module: ua_core_base
+msgid "Ukrainian Partner Type"
+msgstr "Тип українського контрагента"
+
+#. module: ua_core_base
+msgid "Legal entity"
+msgstr "Юридична особа"
+
+#. module: ua_core_base
+msgid "Individual entrepreneur"
+msgstr "Фізична особа-підприємець"
+

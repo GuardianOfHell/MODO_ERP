@@ -1,0 +1,35 @@
+# Translation of UA ERP Inventory.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: uk_UA\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ua_inventory
+msgid "UKTZED Code"
+msgstr "Код УКТ ЗЕД"
+
+#. module: ua_inventory
+msgid "UA Internal Number"
+msgstr "Внутрішній номер"
+
+#. module: ua_inventory
+msgid "Primary Document Number"
+msgstr "Номер первинного документа"
+
+#. module: ua_inventory
+msgid "Primary Document Date"
+msgstr "Дата первинного документа"
+
+#. module: ua_inventory
+msgid "On Hand"
+msgstr "В наявності"
+
+#. module: ua_inventory
+msgid "Reserved"
+msgstr "Зарезервовано"
+
+#. module: ua_inventory
+msgid "Available"
+msgstr "Доступно"
+

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_ua_documents"
+        name="Документи"
+        parent="ua_core_base.menu_ua_erp_root"
+        action="action_ua_documents"
+        sequence="10"
+        groups="ua_core_base.group_ua_administrator,ua_core_base.group_ua_director,ua_core_base.group_ua_accountant,ua_core_base.group_ua_sales_manager,ua_core_base.group_ua_warehouse_user,ua_core_base.group_ua_readonly"
+    />
+    <menuitem
+        id="menu_ua_document_categories"
+        name="Категорії документів"
+        parent="ua_core_base.menu_ua_erp_configuration"
+        action="action_ua_document_categories"
+        sequence="10"
+        groups="ua_core_base.group_ua_administrator"
+    />
+</odoo>
+

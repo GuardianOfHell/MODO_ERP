@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ua_core_base.group_ua_sales_manager" model="res.groups">
+        <field name="implied_ids" eval="[
+            (4, ref('sales_team.group_sale_salesman')),
+            (4, ref('purchase.group_purchase_user')),
+            (4, ref('stock.group_stock_user'))
+        ]"/>
+    </record>
+
+    <record id="ua_core_base.group_ua_warehouse_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <record id="ua_core_base.group_ua_director" model="res.groups">
+        <field name="implied_ids" eval="[
+            (4, ref('sales_team.group_sale_manager')),
+            (4, ref('purchase.group_purchase_manager')),
+            (4, ref('stock.group_stock_manager'))
+        ]"/>
+    </record>
+</odoo>

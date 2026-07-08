@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_auto_parts_supplier" model="ir.ui.view">
+        <field name="name">res.partner.form.auto.parts.supplier</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="API постачальника" invisible="not ua_is_auto_parts_supplier">
+                    <group>
+                        <field name="ua_is_auto_parts_supplier"/>
+                        <field name="ua_supplier_api_enabled"/>
+                        <field name="ua_supplier_api_external_code"/>
+                        <field name="ua_supplier_api_base_url"/>
+                        <field name="ua_supplier_api_token_note"/>
+                        <field name="ua_supplier_delivery_days"/>
+                    </group>
+                </page>
+                <page string="Товари та ціни постачальника" invisible="not ua_is_auto_parts_supplier">
+                    <field name="ua_supplier_offer_ids" mode="list,form">
+                        <list editable="bottom" decoration-danger="availability_state == 'out'" decoration-warning="availability_state == 'limited'">
+                            <field name="product_tmpl_id"/>
+                            <field name="supplier_sku"/>
+                            <field name="available_qty"/>
+                            <field name="supplier_price"/>
+                            <field name="markup_percent"/>
+                            <field name="store_price"/>
+                            <field name="external_warehouse"/>
+                            <field name="delivery_days"/>
+                            <field name="availability_state"/>
+                            <field name="last_sync_at"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="action_auto_parts_suppliers" model="ir.actions.act_window">
+        <field name="name">Постачальники автозапчастин</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ua_is_auto_parts_supplier', '=', True)]</field>
+        <field name="context">{'default_ua_is_auto_parts_supplier': True, 'default_supplier_rank': 1}</field>
+    </record>
+</odoo>
