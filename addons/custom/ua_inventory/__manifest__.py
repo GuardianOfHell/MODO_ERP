@@ -19,7 +19,6 @@
     ],
     "demo": ["demo/demo_products.xml"],
     "installable": True,
-    "application": True,
+    "application": False,
     "auto_install": False,
 }
-

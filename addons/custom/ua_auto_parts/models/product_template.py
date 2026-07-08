@@ -4,25 +4,6 @@ from odoo import api, fields, models
 class ProductTemplate(models.Model):
     _inherit = "product.template"
 
-    name = fields.Char(string="Назва товару")
-    list_price = fields.Float(string="Ціна продажу")
-    standard_price = fields.Float(string="Собівартість")
-    categ_id = fields.Many2one("product.category", string="Категорія")
-    default_code = fields.Char(string="Артикул / внутрішній код")
-    barcode = fields.Char(string="Штрихкод")
-    sale_ok = fields.Boolean(string="Можна продавати")
-    purchase_ok = fields.Boolean(string="Можна купувати")
-    uom_id = fields.Many2one("uom.uom", string="Одиниця виміру")
-    uom_po_id = fields.Many2one("uom.uom", string="Одиниця закупівлі")
-    type = fields.Selection(
-        [
-            ("consu", "Товар"),
-            ("service", "Послуга"),
-            ("combo", "Комбо"),
-        ],
-        string="Тип товару",
-    )
-
     ua_part_number = fields.Char(string="Артикул запчастини", index=True)
     ua_part_brand = fields.Char(string="Бренд запчастини", index=True)
     ua_vehicle_model = fields.Char(string="Авто / сумісність")
